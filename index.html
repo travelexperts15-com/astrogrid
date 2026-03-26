@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xaafiska Cilmiga Xiddigaha — Baadhaha Guriyaha Abuurka</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">
+    <span class="nav-star">✦</span>
+    <div class="nav-title">Xaafiska Cilmiga Xiddigaha<span>Zodiac · Mansions · القمر</span></div>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active">🏠 Home</button>
+    <button class="nav-link" onclick="location.href='about.html'">ℹ️ About</button>
+    <button class="nav-link" onclick="location.href='marriage.html'">💍 Guur</button>
+    <button class="nav-link" onclick="location.href='contact.html'">📞 Contact</button>
+  </div>
+  <div class="nav-phones">
+    <a href="tel:+97455189022" class="nav-ph">+974 5518 9022</a>
+    <a href="tel:+252614900313" class="nav-ph">+252 614 900 313</a>
+    <button class="dark-btn" onclick="toggleDark()" id="darkBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="stars"></div>
+  <div class="hero-eye" id="hEye">✦ Xaafiska Cilmiga Xiddigaha · Qatar–Doha / Mogadisho ✦</div>
+  <h1 id="hTitle">Baadhaha <em>Guriyaha</em> Abuurka</h1>
+  <p class="hero-p" id="hDesc">Taabo mid kasta oo ka mid ah 12-ka buruj si aad u aragto faahfaahin buuxda oo ku saabsan dabeecaddooda iyo sidey ula xidnaadaan guriyahooda qamarku</p>
+  <div class="hero-phones">
+    <a href="tel:+97455189022" class="hph">📞 +974 5518 9022 · Qatar</a>
+    <a href="tel:+252614900313" class="hph">📞 +252 614 900 313 · Somalia</a>
+  </div>
+</div>
+
+<div class="main-wrap">
+  <div class="lang-strip">
+    <button class="lbtn active" onclick="setLang('so')">🇸🇴 Soomaali</button>
+    <button class="lbtn" onclick="setLang('ar')">🌙 العربية</button>
+    <button class="lbtn" onclick="setLang('en')">🌟 English</button>
+  </div>
+
+  <!-- MOON + BIRTH -->
+  <div class="features-wrap">
+    <div class="feat-card">
+      <div class="feat-icon">🌙</div>
+      <div>
+        <div class="feat-title" id="moonTitle">Dayaxa Maanta</div>
+        <div class="feat-sub" id="moonSub">Manzilka Qamarku maanta ku jiro</div>
+      </div>
+      <div class="moon-result">
+        <span class="moon-mansion" id="moonMansion">...</span>
+        <span class="moon-badge" id="moonBadge">Manzil —</span>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔍</div>
+      <div>
+        <div class="feat-title" id="birthTitle">Raadi Burjigaaga</div>
+        <div class="feat-sub" id="birthSub">Geli taariikhda dhalashada</div>
+      </div>
+      <div class="birth-input-row">
+        <input type="date" id="birthDate" class="birth-input" onchange="findMySign()">
+        <div class="birth-result" id="birthResult" style="display:none">
+          <span class="birth-icon" id="birthIcon"></span>
+          <span class="birth-name" id="birthName"></span>
+          <button class="save-sign-btn" id="saveFromBirth" onclick="saveFromBirthFn()">💾 Keydi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SAVED BANNER -->
+  <div class="saved-banner" id="savedBanner" style="display:none">
+    <span class="sb-label" id="sbLabel">Burjigaaga la keydinay:</span>
+    <span class="sb-icon" id="sbIcon"></span>
+    <span class="sb-name" id="sbName"></span>
+    <button class="sb-view" onclick="viewSaved()" id="sbViewBtn">👁 Arag</button>
+    <button class="sb-clear" onclick="clearSaved()">✕</button>
+  </div>
+
+  <!-- COMPATIBILITY -->
+  <div class="compat-section">
+    <div class="compat-title" id="compatTitle">⚖️ Barbar-dhig Burujyada</div>
+    <div class="compat-row">
+      <select class="compat-sel" id="compat1" onchange="checkCompat()"><option value="">— Buruj 1 —</option></select>
+      <div class="compat-heart">💫</div>
+      <select class="compat-sel" id="compat2" onchange="checkCompat()"><option value="">— Buruj 2 —</option></select>
+    </div>
+    <div class="compat-result" id="compatResult" style="display:none">
+      <div class="compat-score-wrap">
+        <div class="compat-score" id="compatScore"></div>
+        <div class="compat-label" id="compatLabel"></div>
+      </div>
+      <div class="compat-detail" id="compatDetail"></div>
+    </div>
+  </div>
+
+  <!-- SECTION HDR -->
+  <div class="sec-hdr">
+    <div class="sec-eye" id="hTag">12-ka Buruj · Guriyahooda Qamarku</div>
+    <div class="sec-h2" id="hSub">Xiddigaha iyo Manzilkooda</div>
+    <p class="sec-p" id="hHint">Taabo kaarka si aad faahfaahin u aragto</p>
+  </div>
+  <div class="div-row"><span></span><i>★</i><span></span></div>
+
+  <!-- DETAIL PANEL -->
+  <div class="detail-panel" id="detailPanel">
+    <div class="d-top">
+      <div class="d-ico" id="dIcon"></div>
+      <div class="d-info">
+        <h2 id="dName"></h2>
+        <div class="d-names" id="dSub"></div>
+        <div class="d-badges" id="dBadges"></div>
+      </div>
+    </div>
+    <div class="d-lang-row">
+      <button class="dtab active" onclick="setDetailLang('so')">🇸🇴 Soomaali</button>
+      <button class="dtab" onclick="setDetailLang('ar')">🌙 عربي</button>
+      <button class="dtab" onclick="setDetailLang('en')">🌟 English</button>
+    </div>
+    <div class="s-grid" id="dSections"></div>
+    <div style="margin-top:22px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+      <button class="close-btn" id="closeBtn" onclick="closePanel()">✕ Xir</button>
+      <button class="save-sign-btn" id="saveDetailBtn" onclick="saveCurrentSign()">💾 Keydi Burjigan</button>
+      <button class="share-sign-btn" id="shareDetailBtn" onclick="shareCurrentSign()">📤 Wadaag</button>
+    </div>
+  </div>
+
+  <div class="share-toast" id="shareToast">✓ La koobiyeeyay!</div>
+  <div class="zodiac-grid" id="grid"></div>
+</div>
+
+<div class="site-footer" id="footer">
+  <strong>Xaafiska Cilmiga Xiddigaha</strong> · Qatar–Doha / Mogadisho–Soomaaliya<br>
+  📞 +974 5518 9022 &nbsp;·&nbsp; 📞 +252 614 900 313 &nbsp;·&nbsp; 12-ka Buruj iyo Guriyahooda
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/features.js"></script>
+<script>
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';
+  try{localStorage.setItem('darkMode',document.body.classList.contains('dark')?'1':'0');}catch(e){}
+}
+try{if(localStorage.getItem('darkMode')==='1'){document.body.classList.add('dark');document.getElementById('darkBtn').textContent='☀️';}}catch(e){}
+rebuildCards();
+updateMoonDisplay();
+populateCompatSelects();
+loadSavedSign();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💍 Guurka — Xaafiska Cilmiga Xiddigaha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand"><span class="nav-star">✦</span><div class="nav-title">Xaafiska Cilmiga Xiddigaha<span>Zodiac · Mansions · القمر</span></div></div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="location.href='index.html'">🏠 Home</button>
+    <button class="nav-link" onclick="location.href='about.html'">ℹ️ About</button>
+    <button class="nav-link active">💍 Guur</button>
+    <button class="nav-link" onclick="location.href='contact.html'">📞 Contact</button>
+  </div>
+  <div class="nav-phones">
+    <a href="tel:+97455189022" class="nav-ph">+974 5518 9022</a>
+    <a href="tel:+252614900313" class="nav-ph">+252 614 900 313</a>
+    <button class="dark-btn" onclick="toggleDark()" id="darkBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="marriage-wrap">
+  <div class="marriage-hero">
+    <div class="mh-stars"></div>
+    <div class="mh-icon">💍</div>
+    <div class="mh-title" id="mhTitle">Raadinta <em>Guurka</em> — Cilmiga Xiddigaha</div>
+    <p class="mh-sub" id="mhSub">Geli taariikhdaha dhalashada labada qof si aad u aragto waxa ay wadaagaan xiddigta iyo manzilka qamarku</p>
+  </div>
+
+  <div class="marriage-warning">
+    <div class="mw-icon">⚠️</div>
+    <div class="mw-text" id="mwText">Digniin: Natiijadan waxay ku salaysantahay dhaqanka taariikhdda ah ee Carabiga — ma ahan xukun diini. Go'aanka guurku wuxuu ku xidanyahay diinta Islaamka, aqoonsiga qofeed, iyo heshiiska qoyska.</div>
+  </div>
+
+  <div class="marriage-persons">
+    <div class="person-card">
+      <div class="pc-header">
+        <div class="pc-avatar pc-av1">🧑</div>
+        <input type="text" class="pc-name-input" id="name1" placeholder="Magaca..." oninput="onPersonChange(1)">
+      </div>
+      <div class="pc-label" id="p1DateLabel">Taariikhda Dhalashada</div>
+      <div class="date-row">
+        <select class="date-sel" id="day1" onchange="onPersonChange(1)"><option value="">Maalin</option></select>
+        <select class="date-sel" id="mon1" onchange="onPersonChange(1)"><option value="">Bil</option></select>
+        <select class="date-sel" id="yr1"  onchange="onPersonChange(1)"><option value="">Sanad</option></select>
+      </div>
+      <div class="pc-result" id="result1">
+        <div class="pc-result-row"><span class="pcr-label" id="r1SignLbl">Burji</span><span class="pcr-icon" id="r1Icon"></span><span class="pcr-val" id="r1Sign"></span></div>
+        <div class="pc-result-row"><span class="pcr-label" id="r1ManzLbl">Manzil</span><span class="pcr-icon">🌙</span><span class="pcr-val" id="r1Manzil"></span></div>
+        <div class="pc-result-row"><span class="pcr-label" id="r1ElLbl">Curiyaha</span><span class="pcr-val" id="r1El"></span></div>
+      </div>
+    </div>
+    <div class="person-card">
+      <div class="pc-header">
+        <div class="pc-avatar pc-av2">🧕</div>
+        <input type="text" class="pc-name-input" id="name2" placeholder="Magaca..." oninput="onPersonChange(2)">
+      </div>
+      <div class="pc-label" id="p2DateLabel">Taariikhda Dhalashada</div>
+      <div class="date-row">
+        <select class="date-sel" id="day2" onchange="onPersonChange(2)"><option value="">Maalin</option></select>
+        <select class="date-sel" id="mon2" onchange="onPersonChange(2)"><option value="">Bil</option></select>
+        <select class="date-sel" id="yr2"  onchange="onPersonChange(2)"><option value="">Sanad</option></select>
+      </div>
+      <div class="pc-result" id="result2">
+        <div class="pc-result-row"><span class="pcr-label" id="r2SignLbl">Burji</span><span class="pcr-icon" id="r2Icon"></span><span class="pcr-val" id="r2Sign"></span></div>
+        <div class="pc-result-row"><span class="pcr-label" id="r2ManzLbl">Manzil</span><span class="pcr-icon">🌙</span><span class="pcr-val" id="r2Manzil"></span></div>
+        <div class="pc-result-row"><span class="pcr-label" id="r2ElLbl">Curiyaha</span><span class="pcr-val" id="r2El"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="calc-btn-wrap">
+    <button class="calc-btn" id="calcBtn" onclick="calcMarriage()" disabled>💫 Xisaabi Waafaqsanaanta</button>
+  </div>
+
+  <div class="marriage-result" id="marriageResult">
+    <div class="mr-header">
+      <div class="mr-names"><span id="mrName1">—</span><span class="mr-heart">💍</span><span id="mrName2">—</span></div>
+    </div>
+    <div class="score-ring-wrap">
+      <div class="score-ring" id="scoreRing">
+        <div class="sr-num" id="scoreNum">—</div>
+        <div class="sr-label" id="scoreLbl">%</div>
+      </div>
+    </div>
+    <div class="mr-grid" id="mrGrid"></div>
+    <div class="mr-disclaimer" id="mrDisclaimer">⚠️ Natiijadan waa dhaqan taariikhi — ma ahan xukun diini.</div>
+    <div class="mr-share"><button class="mr-share-btn" onclick="shareMarriage()">📤 Wadaag Natiijooyinka</button></div>
+  </div>
+
+  <div class="share-toast" id="shareToast">✓ La koobiyeeyay!</div>
+</div>
+
+<div class="site-footer">
+  <strong>Xaafiska Cilmiga Xiddigaha</strong> · Qatar–Doha / Mogadisho–Soomaaliya<br>
+  📞 +974 5518 9022 &nbsp;·&nbsp; 📞 +252 614 900 313
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/features.js"></script>
+<script src="js/marriage.js"></script>
+<script>
+let uiLang='so';
+function setLang(l){uiLang=l;updateMarriageLang();}
+function toggleDark(){document.body.classList.toggle('dark');document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';try{localStorage.setItem('darkMode',document.body.classList.contains('dark')?'1':'0');}catch(e){}}
+function showToast(msg){const t=document.getElementById('shareToast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+try{if(localStorage.getItem('darkMode')==='1'){document.body.classList.add('dark');document.getElementById('darkBtn').textContent='☀️';}}catch(e){}
+populateDateSelects();
+updateMarriageLang();
+</script>
+</body>
+</html>

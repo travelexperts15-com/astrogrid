@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Xaafiska Cilmiga Xiddigaha</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-brand"><span class="nav-star">✦</span><div class="nav-title">Xaafiska Cilmiga Xiddigaha<span>Zodiac · Mansions · القمر</span></div></div>
+  <div class="nav-links">
+    <button class="nav-link" onclick="location.href='index.html'">🏠 Home</button>
+    <button class="nav-link" onclick="location.href='about.html'">ℹ️ About</button>
+    <button class="nav-link" onclick="location.href='marriage.html'">💍 Guur</button>
+    <button class="nav-link active">📞 Contact</button>
+  </div>
+  <div class="nav-phones">
+    <a href="tel:+97455189022" class="nav-ph">+974 5518 9022</a>
+    <a href="tel:+252614900313" class="nav-ph">+252 614 900 313</a>
+    <button class="dark-btn" onclick="toggleDark()" id="darkBtn">🌙</button>
+  </div>
+</nav>
+
+<div class="info-wrap">
+  <div class="info-card">
+    <div class="ic-label">📞 Contact · Nala Xiriir · اتصل بنا</div>
+    <h2>Nala Soo Xiriir</h2>
+    <div class="cgrid">
+      <div class="ci"><div class="ci-label">📞 Qatar – Doha</div><a href="tel:+97455189022" class="ci-val" style="direction:ltr;">+974 5518 9022</a></div>
+      <div class="ci"><div class="ci-label">📞 Somalia – Mogadisho</div><a href="tel:+252614900313" class="ci-val" style="direction:ltr;">+252 614 900 313</a></div>
+      <div class="ci"><div class="ci-label">📍 Xafiis 1</div><span class="ci-val">Doha, Qatar</span></div>
+      <div class="ci"><div class="ci-label">📍 Xafiis 2</div><span class="ci-val">Mogadisho, Soomaaliya</span></div>
+    </div>
+
+    <div style="margin-top:28px;padding-top:20px;border-top:1px solid var(--border);">
+      <div class="ic-label" style="direction:rtl;text-align:right;">اتصل بنا · تواصل معنا</div>
+      <div style="direction:rtl;text-align:right;margin-top:12px;">
+        <p style="font-family:'Amiri',serif;font-size:15px;line-height:2;color:var(--text2);">للتواصل معنا وحجز استشارتك في علم الأبراج والمنازل القمرية، يرجى الاتصال على الأرقام أعلاه. نحن متاحون للرد على استفساراتكم طوال أيام الأسبوع.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;padding-top:20px;border-top:1px solid var(--border);">
+      <div class="ic-label">Working Hours · Saacadaha Shaqada</div>
+      <div class="cgrid" style="margin-top:12px;">
+        <div class="ci"><div class="ci-label">Isniin – Jimce</div><span class="ci-val">8:00 AM – 9:00 PM</span></div>
+        <div class="ci"><div class="ci-label">Sabti – Axad</div><span class="ci-val">10:00 AM – 6:00 PM</span></div>
+      </div>
+    </div>
+
+    <div class="chips" style="margin-top:20px;">
+      <div class="chip">📍 Qatar – Doha</div>
+      <div class="chip">📍 Mogadisho – Soomaaliya</div>
+      <div class="chip">🌙 Cilmiga Xiddigaha</div>
+    </div>
+  </div>
+</div>
+
+<div class="site-footer">
+  <strong>Xaafiska Cilmiga Xiddigaha</strong> · Qatar–Doha / Mogadisho–Soomaaliya<br>
+  📞 +974 5518 9022 &nbsp;·&nbsp; 📞 +252 614 900 313
+</div>
+
+<script>
+function toggleDark(){document.body.classList.toggle('dark');document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';try{localStorage.setItem('darkMode',document.body.classList.contains('dark')?'1':'0');}catch(e){}}
+try{if(localStorage.getItem('darkMode')==='1'){document.body.classList.add('dark');document.getElementById('darkBtn').textContent='☀️';}}catch(e){}
+</script>
+</body>
+</html>
